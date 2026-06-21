@@ -19,7 +19,7 @@ if __name__ == "__main__":
     A_union_B = A | B
     X = A_union_B & C
 
-    # Y = (¬A ∩ D) ∪ (C \ B)
+    # Y = (¬A ∩ D) ∪ (C \ B))
     not_A = U - A
     not_A_intersect_D = not_A & D
     C_minus_B = C - B
