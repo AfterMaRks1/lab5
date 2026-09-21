@@ -1,5 +1,21 @@
 import sys
 
+
+def input_int(prompt, min_value=None, max_value=None):
+    while True:
+        try:
+            value = int(input(prompt))
+            if min_value is not None and value < min_value:
+                print(f"Число должно быть не меньше {min_value}!")
+                continue
+            if max_value is not None and value > max_value:
+                print(f"Число должно быть не больше {max_value}!")
+                continue
+            return value
+        except ValueError:
+            print("Ошибка! Введите целое число.")
+
+
 if __name__ == "__main__":
     people = []
 
@@ -16,9 +32,9 @@ if __name__ == "__main__":
             surname = input("Фамилия: ")
             name = input("Имя: ")
             zodiac = input("Знак Зодиака: ")
-            day = int(input("День рождения: "))
-            month = int(input("Месяц рождения: "))
-            year = int(input("Год рождения: "))
+            day = input_int("День рождения: ", 1, 31)
+            month = input_int("Месяц рождения: ", 1, 12)
+            year = input_int("Год рождения: ", 1900, 2100)
 
             person = {
                 "surname": surname,
@@ -28,12 +44,9 @@ if __name__ == "__main__":
             }
 
             people.append(person)
-
-            # Сортировка по дате рождения
             people.sort(
                 key=lambda x: (x["birthday"][2], x["birthday"][1], x["birthday"][0])
             )
-
             print("Человек добавлен!")
 
         elif choice == "2":
@@ -49,7 +62,6 @@ if __name__ == "__main__":
 
         elif choice == "3":
             surname = input("Введите фамилию для поиска: ")
-
             found = False
             for p in people:
                 if p["surname"].lower() == surname.lower():
@@ -58,7 +70,6 @@ if __name__ == "__main__":
                         f"{p['birthday'][0]}.{p['birthday'][1]}.{p['birthday'][2]}"
                     )
                     found = True
-
             if not found:
                 print("Человек с такой фамилией не найден!")
 

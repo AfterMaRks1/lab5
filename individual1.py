@@ -30,7 +30,5 @@ if __name__ == "__main__":
     print(f"¬A (дополнение A) = {not_A}")
     print(f"X = (A U B) ∩ C = {X}")
     print(f"¬A ∩ D = {not_A_intersect_D}")
-    print(
-        f"C \ B = {C_minus_B}"
-    )  # Исправлено: использован пробел вместо обратного слеша
-    print(f"Y = (¬A ∩ D) U (C \ B) = {Y}")  # Исправлено
+    print(f"C \ B = {C_minus_B}")
+    print(f"Y = (¬A ∩ D) U (C \ B) = {Y}")
